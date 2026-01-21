@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SERASA do Calendário</title>
+  <style>
+    body{font-family:Arial, sans-serif; margin:24px; background:#f6f7fb}
+    .wrap{max-width:760px; margin:auto}
+    .card{background:#fff; padding:20px; border-radius:16px; box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    h2{margin-top:0}
+    .btns{display:grid; gap:12px; margin-top:16px}
+    button{
+      padding:16px;
+      border:0;
+      border-radius:14px;
+      cursor:pointer;
+      font-size:16px;
+      font-weight:bold;
+    }
+    .panel{
+      margin-top:16px;
+      padding:16px;
+      background:#eef2ff;
+      border-radius:14px;
+      display:none;
+      font-size:16px;
+    }
+    .link{
+      display:inline-block;
+      margin-top:10px;
+      font-weight:bold;
+      text-decoration:none;
+      color:#1a3cff;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>📅 SERASA do Calendário</h2>
+      <p>Consulte sua situação antes que o score caia 👀</p>
+
+      <div class="btns">
+        <button onclick="show('Lucas', 9)">Lucas</button>
+        <button onclick="show('Bianca', 1)">Bianca</button>
+        <button onclick="show('Felipe Almeida', 22)">Felipe Almeida</button>
+      </div>
+
+      <div id="panel" class="panel"></div>
+    </div>
+  </div>
+
+  <script>
+    const planilha = "https://heiway.sharepoint.com/sites/FPAandBCsShared/Shared%20Documents/FPA%20and%20BCs%20Shared/Cronograma%20FP&A/Calendario%20Consolidado%20FP&A%20202601.xlsm?web=1";
+
+    function show(nome, qtd){
+      const panel = document.getElementById('panel');
+      panel.style.display = 'block';
+
+      let emoji = "✅";
+      if (qtd >= 15) emoji = "🚨";
+      else if (qtd >= 5) emoji = "⚠️";
+
+      panel.innerHTML = `
+        <b>${nome}</b><br>
+        Pendências em aberto: <b>${qtd}</b> ${emoji}<br><br>
+        <a class="link" href="${planilha}" target="_blank">
+          👉 Acessar Calendário Consolidado FP&A
+        </a>
+      `;
+    }
+  </script>
+</body>
+</html>
